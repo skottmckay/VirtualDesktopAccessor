@@ -508,6 +508,7 @@ public:
 	}
 
 	virtual HRESULT STDMETHODCALLTYPE CurrentVirtualDesktopChanged(
+		IObjectArray* monitors,
 		IVirtualDesktop *pDesktopOld,
 		IVirtualDesktop *pDesktopNew) override
 	{

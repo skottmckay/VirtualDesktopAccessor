@@ -175,7 +175,6 @@ enum AdjacentDesktop
 	RightDirection = 4
 };
 
-
 MIDL_INTERFACE("b2f925b9-5a0f-4d2e-9f4d-2b1507593c10")
 IVirtualDesktopManagerInternal : public IUnknown
 {
@@ -197,6 +196,9 @@ public:
         HMONITOR monitor,
 		IVirtualDesktop** desktop) = 0;
 
+	// virtual HRESULT STDMETHODCALLTYPE GetAllCurrentDesktops(
+	//	IObjectArray **ppDesktops) = 0;
+
 	virtual HRESULT STDMETHODCALLTYPE GetDesktops(
         HMONITOR monitor,
 		IObjectArray **ppDesktops) = 0;
@@ -213,6 +215,11 @@ public:
 	virtual HRESULT STDMETHODCALLTYPE CreateDesktopW(
         HMONITOR monitor,
 		IVirtualDesktop **ppNewDesktop) = 0;
+
+	virtual HRESULT STDMETHODCALLTYPE MoveDesktop(
+		IVirtualDesktop* desktop, 
+		HMONITOR monitor, 
+		INT32 index);
 
 	virtual HRESULT STDMETHODCALLTYPE RemoveDesktop(
 		IVirtualDesktop *pRemove,
@@ -276,6 +283,7 @@ public:
 		IApplicationView *pView) = 0;
 
 	virtual HRESULT STDMETHODCALLTYPE CurrentVirtualDesktopChanged(
+		IObjectArray* monitors,
 		IVirtualDesktop *pDesktopOld,
 		IVirtualDesktop *pDesktopNew) = 0;
 
