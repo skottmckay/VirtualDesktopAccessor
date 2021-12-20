@@ -511,11 +511,18 @@ public:
 		IVirtualDesktop *pDesktopOld,
 		IVirtualDesktop *pDesktopNew) override
 	{
+		// not sure how/why this happens but have crash dump where it did. 
+		if (pDesktopOld == nullptr && pDesktopNew == nullptr) {
+			return S_OK;
+		}
+
 		viewCollection->RefreshCollection();
+		
 		ChangeDesktopAction act;
 		if (pDesktopOld != nullptr) {
 			pDesktopOld->GetID(&act.oldDesktopGuid);
 		}
+
 		if (pDesktopNew != nullptr) {
 			pDesktopNew->GetID(&act.newDesktopGuid);
 		}
