@@ -196,8 +196,8 @@ public:
         HMONITOR monitor,
 		IVirtualDesktop** desktop) = 0;
 
-	// virtual HRESULT STDMETHODCALLTYPE GetAllCurrentDesktops(
-	//	IObjectArray **ppDesktops) = 0;
+	 virtual HRESULT STDMETHODCALLTYPE GetAllCurrentDesktops(
+		IObjectArray **ppDesktops) = 0;
 
 	virtual HRESULT STDMETHODCALLTYPE GetDesktops(
         HMONITOR monitor,
@@ -212,7 +212,7 @@ public:
         HMONITOR monitor,
 		IVirtualDesktop *pDesktop) = 0;
 
-	virtual HRESULT STDMETHODCALLTYPE CreateDesktopW(
+	virtual HRESULT STDMETHODCALLTYPE CreateDesktop(
         HMONITOR monitor,
 		IVirtualDesktop **ppNewDesktop) = 0;
 
