@@ -2,9 +2,17 @@
 
 DLL for accessing Windows 10 (tested with build 17134.48) Virtual Desktop features from e.g. AutoHotkey. MIT Licensed, see LICENSE.txt (c) Jari Pennanen, 2015-2018
 
-Download the VirtualDesktopAccessor.dll from directory x64\Release\VirtualDesktopAccessor.dll in the repository. This DLL works only on 64 bit Windows 10.
+Download the VirtualDesktopAccessor.dll from directory x64\Release\VirtualDesktopAccessor.dll in the repository. This DLL works only on 64 bit Windows; the current internal interfaces target recent Windows 11 builds.
 
 You probably first need the [VS 2017 runtimes vc_redist.x64.exe and/or vc_redist.x86.exe](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads), if they are not installed already. I've built the DLL using VS 2017, and Microsoft is not providing those runtimes (who knows why) with Windows 10 yet.
+
+## Windows 11 desktop-change notifications
+
+Notification registration has been verified on Windows build 26732.1006 using interface IID `B9E5E94D-233E-49AB-AF5C-2B4541C3AADE`. These internal interfaces can change between Windows builds.
+
+An outdated notification IID prevents desktop-change notifications from reaching clients. An icon can still update after a scripted "goto" if the script refreshes it explicitly, while remaining unchanged after Alt-Tab. Registration failures are written to standard error with the HRESULT.
+
+After rebuilding, close applications using the old DLL, replace their deployed copy with `x64\Release\VirtualDesktopAccessor.dll`, and restart them. Rebuilding the repository alone does not update an installed copy.
 
 ## AutoHotkey script as example:
 

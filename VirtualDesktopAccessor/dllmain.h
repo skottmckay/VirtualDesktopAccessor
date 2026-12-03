@@ -579,6 +579,9 @@ void _RegisterDesktopNotifications() {
     HRESULT res = pDesktopNotificationService->Register(nf, &idNotificationService);
     if (SUCCEEDED(res)) {
         registeredForNotifications = TRUE;
+    } else {
+        std::wcerr << L"ERROR: IVirtualDesktopNotificationService::Register failed: 0x"
+            << std::hex << static_cast<unsigned long>(res) << std::dec << std::endl;
     }
 }
 

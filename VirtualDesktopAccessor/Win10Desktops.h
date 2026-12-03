@@ -30,7 +30,7 @@ const CLSID CLSID_VirtualDesktopPinnedApps = {
 
 // IID same as in MIDL IVirtualDesktopNotification
 const IID IID_IVirtualDesktopNotification = {
-    0xB287FA1C, 0x7771, 0x471A, { 0xA2, 0xDF, 0x9B, 0x6B, 0x21, 0xF0, 0xD6, 0x75 }
+    0xB9E5E94D, 0x233E, 0x49AB, { 0xAF, 0x5C, 0x2B, 0x45, 0x41, 0xC3, 0xAA, 0xDE }
 };
 
 // Ignore following API's:
@@ -263,7 +263,7 @@ public:
         /* [in] */ __RPC__in REFGUID desktopId) = 0;
 };
 
-MIDL_INTERFACE("B287FA1C-7771-471A-A2DF-9B6B21F0D675")
+MIDL_INTERFACE("B9E5E94D-233E-49AB-AF5C-2B4541C3AADE")
 IVirtualDesktopNotification : public IUnknown
 {
 public:
